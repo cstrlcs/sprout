@@ -1,24 +1,26 @@
-import { describe, expect, test } from "bun:test";
-
 import { hashSeed, mulberry32 } from "@/core/rng";
+import { describe, expect, test } from "bun:test";
 
 describe("RNG", () => {
   describe("hashSeed", () => {
     test("should produce consistent hashes for same input", () => {
       const hash1 = hashSeed("test");
       const hash2 = hashSeed("test");
+
       expect(hash1).toBe(hash2);
     });
 
     test("should produce different hashes for different inputs", () => {
       const hash1 = hashSeed("test1");
       const hash2 = hashSeed("test2");
+
       expect(hash1).not.toBe(hash2);
     });
 
     test("should handle numbers", () => {
       const hash1 = hashSeed(123);
       const hash2 = hashSeed(123);
+
       expect(hash1).toBe(hash2);
     });
   });
@@ -45,6 +47,7 @@ describe("RNG", () => {
 
       for (let index = 0; index < 100; index++) {
         const value = rng();
+
         expect(value).toBeGreaterThanOrEqual(0);
         expect(value).toBeLessThan(1);
       }

@@ -8,20 +8,20 @@
     "generator",
     "seed"
   ],
-  "license": "MIT",
-  "author": "Lucas Castro (https://github.com/cstrlcs/)",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/cstrlcs/sprout.git"
   },
+  "license": "MIT",
+  "author": "Lucas Castro (https://github.com/cstrlcs/)",
   "type": "module",
-  "types": "./dist/index.d.ts",
   "exports": {
     ".": {
       "types": "./dist/index.d.ts",
       "import": "./dist/index.js"
     }
   },
+  "types": "./dist/index.d.ts",
   "scripts": {
     "build:js": "bun build src/index.ts --outdir dist --target bun --external typescript --minify",
     "build:dts": "tsc --noEmit false --emitDeclarationOnly --declaration --declarationDir dist && tsc-alias -p tsconfig.json --outDir dist",

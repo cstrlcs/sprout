@@ -1,5 +1,4 @@
 import type { Rng } from "@/core/rng";
-
 import { fromArray } from "@/core/utils";
 import brands from "@/data/pt-BR/automotive/brands.json";
 import models from "@/data/pt-BR/automotive/models.json";
@@ -10,5 +9,9 @@ export function createAutomotiveDomain(rng: Rng) {
   const model = fromArray(rng, models);
   const service = fromArray(rng, services);
 
-  return { brand, model, service };
+  return {
+    brand,
+    model,
+    service,
+  };
 }

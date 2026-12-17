@@ -8,6 +8,7 @@ export function pick(rng: Rng, array: string[]): string {
   }
 
   const index = Math.floor(rng() * length_);
+
   return array[index]!;
 }
 
@@ -29,13 +30,16 @@ export function fromArray(rng: Rng, source: string[]): GeneratorWithPick<string>
     }
 
     const out: string[] = [];
+
     for (let index = 0; index < n; index++) {
       out.push(fn());
     }
+
     return out;
   };
 
   fn.source = source;
+
   return fn;
 }
 
@@ -46,10 +50,13 @@ export function fromFactory<T>(factory: () => T): GeneratorWithPick<T> {
     if (!Number.isInteger(n) || n < 0) {
       throw new Error(".pick(n): n must be a non-negative integer");
     }
+
     const out: T[] = [];
+
     for (let index = 0; index < n; index++) {
       out.push(factory());
     }
+
     return out;
   };
 

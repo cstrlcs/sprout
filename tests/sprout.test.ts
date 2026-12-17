@@ -1,14 +1,15 @@
-import { describe, expect, test } from "bun:test";
-
 import { sprout } from "@/index";
+import { describe, expect, test } from "bun:test";
 
 describe("Sprout", () => {
   test("should be seedable and produce consistent results", () => {
     sprout(12_345);
+
     const name1 = sprout.person.name();
     const address1 = sprout.address.cityName();
 
     sprout(12_345);
+
     const name2 = sprout.person.name();
     const address2 = sprout.address.cityName();
 
@@ -18,9 +19,11 @@ describe("Sprout", () => {
 
   test("should generate different results with different seeds", () => {
     sprout(111);
+
     const name1 = sprout.person.name();
 
     sprout(222);
+
     const name2 = sprout.person.name();
 
     expect(name1).not.toBe(name2);
@@ -28,8 +31,14 @@ describe("Sprout", () => {
 
   describe("pick function", () => {
     test("should pick an item from array", () => {
-      const items = ["a", "b", "c"];
+      const items = [
+        "a",
+        "b",
+        "c",
+      ];
+
       const result = sprout.pick(items);
+
       expect(items).toContain(result);
     });
 
@@ -41,18 +50,35 @@ describe("Sprout", () => {
   describe("unique function", () => {
     test("should return unique items from array", () => {
       sprout(12_345);
-      const items = ["a", "b", "c"];
+
+      const items = [
+        "a",
+        "b",
+        "c",
+      ];
+
       const result1 = sprout.unique(items);
       const result2 = sprout.unique(items);
       const result3 = sprout.unique(items);
 
-      expect(new Set([result1, result2, result3])).toEqual(new Set(items));
-      expect(new Set([result1, result2, result3]).size).toBe(3);
+      expect(new Set([
+        result1,
+        result2,
+        result3,
+      ])).toEqual(new Set(items));
+
+      expect(new Set([
+        result1,
+        result2,
+        result3,
+      ]).size).toBe(3);
     });
 
     test("should throw error when exhausted", () => {
       sprout(12_345);
+
       const items = ["a"];
+
       sprout.unique(items);
       expect(() => sprout.unique(items)).toThrow("unique() exhausted all available items");
     });
@@ -63,6 +89,7 @@ describe("Sprout", () => {
 
     test("should throw internal OOB for array containing undefined", () => {
       sprout(1);
+
       expect(() => {
         sprout.unique([undefined]);
       }).toThrow("internal OOB");
@@ -77,7 +104,9 @@ describe("Sprout", () => {
   describe("from function", () => {
     test("should generate array of items", () => {
       sprout(12_345);
+
       const results = sprout.from(3, () => sprout.person.name());
+
       expect(results).toHaveLength(3);
       expect(results.every((name) => typeof name === "string")).toBe(true);
     });
@@ -90,6 +119,7 @@ describe("Sprout", () => {
   describe("unique cache eviction", () => {
     test("should evict entries when cache exceeds 1000", () => {
       sprout(99_999);
+
       for (let i = 0; i <= 1002; i++) {
         sprout.unique([`cache_eviction_item_${i}`]);
       }
@@ -99,10 +129,15 @@ describe("Sprout", () => {
   describe("domains", () => {
     test("person domain should work", () => {
       sprout(12_345);
+
       const name = sprout.person.name();
+
       sprout(12_345);
+
       const lastName = sprout.person.lastName();
+
       sprout(12_345);
+
       const fullName = sprout.person.fullName();
 
       expect(typeof name).toBe("string");
@@ -144,6 +179,7 @@ describe("Sprout", () => {
 
     test("company domain should work", () => {
       const name = sprout.company.name();
+
       expect(typeof name).toBe("string");
     });
 

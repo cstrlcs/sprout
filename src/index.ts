@@ -6,6 +6,7 @@ import { createLoremDomain } from "@/modules/lorem";
 import { createPersonDomain } from "@/modules/person";
 
 let rng: Rng = mulberry32(Date.now());
+
 interface State<T> {
   pool: T[];
   index: number;
@@ -18,7 +19,6 @@ interface Sprout {
   automotive: ReturnType<typeof createAutomotiveDomain>;
   lorem: ReturnType<typeof createLoremDomain>;
   company: ReturnType<typeof createCompanyDomain>;
-
   from: <T>(count: number, fn: () => T) => T[];
   pick: <T>(array: readonly T[]) => T;
   unique: <T>(array: readonly T[]) => T | never;
@@ -39,8 +39,8 @@ const domains = makeDomains(rng);
 const sproutFn = ((seed?: string | number) => {
   if (seed !== undefined) {
     const hashed = hashSeed(seed);
-    rng = mulberry32(hashed);
 
+    rng = mulberry32(hashed);
     Object.assign(sproutFn, makeDomains(rng));
   }
 }) as Sprout;
@@ -63,12 +63,15 @@ const uniqueStateByKey = new Map<string, State<unknown>>();
 const UNIQUE_CACHE_MAX_SIZE = 1000;
 
 function keyFor(array: readonly unknown[]): string {
-  return array.map((v) => `${typeof v}:${JSON.stringify(v)}`).join("|");
+  return array
+    .map((v) => `${typeof v}:${JSON.stringify(v)}`)
+    .join("|");
 }
 
 function manageCacheSize() {
   if (uniqueStateByKey.size > UNIQUE_CACHE_MAX_SIZE) {
     const keysToDelete = [...uniqueStateByKey.keys()].slice(0, UNIQUE_CACHE_MAX_SIZE / 2);
+
     for (const key of keysToDelete) {
       uniqueStateByKey.delete(key);
     }
@@ -99,7 +102,10 @@ sproutFn.unique = function unique<T>(array: readonly T[]): T {
       pool[index_] = a;
     }
 
-    state = { pool, index: 0 };
+    state = {
+      pool,
+      index: 0,
+    };
 
     manageCacheSize();
     uniqueStateByKey.set(key, state as State<unknown>);
@@ -116,6 +122,7 @@ sproutFn.unique = function unique<T>(array: readonly T[]): T {
   }
 
   state.index += 1;
+
   return value;
 };
 

@@ -1,5 +1,4 @@
 import type { Rng } from "@/core/rng";
-
 import { fromArray } from "@/core/utils";
 
 const lorem = `Lorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam ut tempus nulla. In auctor dolor ante. Pellentesque et velit auctor, pellentesque lacus ut, semper elit. Cras lobortis et odio non tincidunt. Curabitur eu turpis ut nisl laoreet bibendum. Cras sodales ligula ut urna egestas rhoncus. Suspendisse rhoncus eleifend cursus. Vivamus ultrices nisl et turpis vulputate viverra. Suspendisse scelerisque commodo dolor non venenatis. Aenean nunc ipsum, imperdiet ac mollis in, lobortis et velit. Donec ac sapien consequat, varius nibh sit amet, scelerisque mauris. Quisque sit amet quam vitae augue tempus sodales. Mauris ac augue ante. Praesent porta maximus tortor, eu blandit nulla vestibulum vitae. Cras facilisis a dui quis elementum.
@@ -24,20 +23,20 @@ Curabitur sed dolor ut orci cursus ultricies. Fusce odio tellus, elementum et pu
 
 export function createLoremDomain(rng: Rng) {
   const paragraph = fromArray(rng, lorem.split(/\n+/));
-  const sentence = fromArray(
-    rng,
-    lorem
-      .split(/[.!?]+/)
-      .map((s) => s.trim())
-      .filter(Boolean),
-  );
-  const word = fromArray(
-    rng,
-    lorem
-      .split(/\s+/)
-      .map((s) => s.trim())
-      .filter(Boolean),
-  );
 
-  return { paragraph, sentence, word };
+  const sentence = fromArray(rng, lorem
+    .split(/[.!?]+/)
+    .map((s) => s.trim())
+    .filter(Boolean));
+
+  const word = fromArray(rng, lorem
+    .split(/\s+/)
+    .map((s) => s.trim())
+    .filter(Boolean));
+
+  return {
+    paragraph,
+    sentence,
+    word,
+  };
 }

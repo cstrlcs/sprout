@@ -3,9 +3,7 @@
   "compilerOptions": {
     "types": ["bun-types"],
     "rootDir": ".",
-    "paths": {
-      "@/*": ["./src/*"]
-    }
+    "paths": { "@/*": ["./src/*"] }
   },
   "include": ["src", "tests"]
 }
